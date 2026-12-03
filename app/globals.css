@@ -65,3 +65,27 @@ body {
 .flash { animation: flash-bg 0.8s ease-in-out 4; }
 
 .maplibregl-ctrl-attrib { font-size: 10px; }
+
+/* Demo panel chips */
+.chip {
+  display: inline-flex; align-items: center; min-height: 34px; padding: 0 10px;
+  border-radius: 9999px; border: 1px solid var(--color-navy-100); background: white;
+  font-size: 12px; font-weight: 600; color: var(--color-navy-900);
+}
+.chip:hover { border-color: var(--color-navy-700); }
+.chip-on { background: var(--color-navy-900); color: white; border-color: var(--color-navy-900); }
+
+/* Officer map markers */
+.officer-marker {
+  width: 30px; height: 30px; border-radius: 9999px; border: 3px solid white;
+  color: white; font-weight: 900; font-size: 13px; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.45);
+}
+.officer-marker.panic { background: var(--color-alarm-600); }
+.officer-marker.missed { background: var(--color-caution-600); }
+.officer-marker.new { animation: marker-pulse 1s ease-in-out infinite; }
+.officer-marker.selected { outline: 3px solid #f5b301; outline-offset: 2px; }
+@keyframes marker-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200,30,30,.6); }
+  50% { box-shadow: 0 0 0 10px rgba(200,30,30,0); }
+}

@@ -49,8 +49,15 @@ export const WALK_SPEED_MPS = 1.35;
 /** Route risk scoring: sample spacing along the route and incident influence radius. */
 export const ROUTE_SAMPLE_M = 25;
 export const ROUTE_INCIDENT_RADIUS_M = 100;
-/** Average incidents per sample point used for Lower / Medium / Higher labels. */
-export const RISK_THRESHOLDS = { medium: 1.5, higher: 3.5 } as const;
+/**
+ * Lower / Medium / Higher labels. A route's score (incidents near each sample point) is compared
+ * with the area average (what a random point within CRIME_RADIUS_M would see):
+ * below 1.0x average = Lower, 1.0x to 2.0x = Medium, 2.0x and above = Higher.
+ * Relative, so labels still mean something whether we have 300 sample points or 2000 real ones.
+ */
+export const RISK_THRESHOLDS = { medium: 1.0, higher: 2.0 } as const;
+/** Extra route candidates through a via point this far either side of the direct line. */
+export const VIA_OFFSET_M = 350;
 export const MAX_ROUTES = 3;
 
 /** Officer dashboard: auto-acknowledge delay when the "simulated officer" demo toggle is on. */

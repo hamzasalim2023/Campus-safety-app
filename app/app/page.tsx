@@ -15,7 +15,7 @@ import { Stage } from "@/components/Stage";
 import { SyncProvider, useSync } from "@/components/SyncProvider";
 import AlertsTab from "@/components/tabs/AlertsTab";
 import CheckInTab from "@/components/tabs/CheckInTab";
-import ResourcesTab from "@/components/tabs/ResourcesTab";
+import ResourcesTab, { primeResourceCache } from "@/components/tabs/ResourcesTab";
 import { api, ApiError, getToken, logEvent, setToken } from "@/lib/client/api";
 import { ROLE_LABEL } from "@/lib/seed";
 import { formatTime } from "@/lib/sim";
@@ -90,6 +90,9 @@ function AppShell({ user, onSignOut }: { user: User; onSignOut: () => void }) {
   const { checkin, notices, online } = useSync();
   const [opened, setOpened] = useState<string[]>([]);
   const [focusNotice, setFocusNotice] = useState<string | null>(null);
+
+  // Cache emergency numbers now, while online (TC 2.17).
+  useEffect(() => primeResourceCache(), []);
 
   useEffect(() => {
     try {

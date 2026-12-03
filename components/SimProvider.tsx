@@ -30,6 +30,9 @@ interface SimCtx {
   startWalk: (coords: [number, number][]) => void;
   stopWalk: () => void;
   walkProgress: number | null;
+  /** The route currently shown on the Map tab (used by "Walk route" in the Demo Panel). */
+  currentRoute: [number, number][] | null;
+  setCurrentRoute: (coords: [number, number][] | null) => void;
 }
 
 const Ctx = createContext<SimCtx | null>(null);
@@ -61,6 +64,7 @@ export function SimProvider({ children }: { children: React.ReactNode }) {
   const walkRef = useRef<{ coords: [number, number][]; len: number; travelled: number; lastReal: number } | null>(null);
   const [walkProgress, setWalkProgress] = useState<number | null>(null);
   const simRef = useRef<SimState | null>(null);
+  const [currentRoute, setCurrentRoute] = useState<[number, number][] | null>(null);
 
   const apply = useCallback((s: SimState | null) => {
     if (!s) return;
@@ -146,6 +150,6 @@ export function SimProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <Ctx.Provider value={{ sim, now, device, patch, startWalk, stopWalk, walkProgress }}>{children}</Ctx.Provider>
+    <Ctx.Provider value={{ sim, now, device, patch, startWalk, stopWalk, walkProgress, currentRoute, setCurrentRoute }}>{children}</Ctx.Provider>
   );
 }

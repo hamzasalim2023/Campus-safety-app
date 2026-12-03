@@ -131,3 +131,5 @@ next-env.d.ts
 .env*.local
 .vitest-results.json
 coverage/
+/public/maplibre/
+.playwright-mcp/

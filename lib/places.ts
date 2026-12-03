@@ -23,7 +23,7 @@ export interface Place extends LatLng {
 
 /** Preset destinations shown as chips on the Map tab. */
 export const DESTINATIONS: Place[] = [
-  { id: "red-35", label: "35th St Red Line", lat: 41.8311, lng: -87.6305 },
+  { id: "red-35", label: "35th St Red Line", lat: 41.8312, lng: -87.6298 },
   { id: "green-35", label: "Green Line 35th-Bronzeville", lat: 41.8317, lng: -87.6258 },
   { id: "mtcc", label: "McCormick Tribune Campus Center", lat: 41.8355, lng: -87.6262 },
   { id: "apartment", label: "Off-campus apartment", lat: 41.8445, lng: -87.619 },
@@ -32,7 +32,7 @@ export const DESTINATIONS: Place[] = [
 /** Preset simulated GPS locations for the Demo Control Panel. */
 export const SIM_LOCATIONS: Place[] = [
   { id: "campus", label: "Inside campus (MTCC)", lat: 41.8355, lng: -87.6262 },
-  { id: "red-35", label: "35th St Red Line", lat: 41.8311, lng: -87.6305 },
+  { id: "red-35", label: "35th St Red Line", lat: 41.8312, lng: -87.6298 },
   { id: "apartment", label: "Off-campus apartment", lat: 41.8445, lng: -87.619 },
   { id: "bronzeville", label: "Bronzeville (39th & King)", lat: 41.8241, lng: -87.6168 },
 ];
