@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #061428;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #13305a;
+  --color-navy-700: #1d4170;
+  --color-navy-100: #e3eaf4;
+  --color-navy-50: #f2f5fa;
+  /* Red is reserved for the panic button and critical alerts only. */
+  --color-alarm-600: #c81e1e;
+  --color-alarm-700: #a51616;
+  --color-alarm-50: #fdecec;
+  --color-caution-600: #b45309;
+  --color-caution-50: #fff7e6;
+  --color-ok-700: #0f6b3f;
+  --color-ok-50: #e7f6ee;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  background: #d9dfe8;
+  color: #0b1f3a;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid #f5b301;
+  outline-offset: 2px;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.you-dot {
+  width: 18px; height: 18px; border-radius: 9999px;
+  background: #2563eb; border: 3px solid white; box-shadow: 0 1px 4px rgba(0,0,0,.4);
+  position: relative;
+}
+.you-dot::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 9999px;
+  background: rgba(37, 99, 235, 0.45); animation: pulse-ring 1.8s ease-out infinite;
+}
+.you-dot.stale { background: #6b7280; }
+.you-dot.stale::after { background: rgba(107,114,128,.4); }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+.haptic { animation: shake 0.35s ease-in-out 2; }
+
+@keyframes flash-bg {
+  0%, 100% { background-color: #fff; }
+  50% { background-color: #fdecec; }
+}
+.flash { animation: flash-bg 0.8s ease-in-out 4; }
+
+.maplibregl-ctrl-attrib { font-size: 10px; }
