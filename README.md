@@ -27,6 +27,8 @@ Open <http://localhost:3000>. No API keys are needed.
 | `npm run test:report` | Runs the tests and writes `docs/test-results.md` (test ID, description, pass/fail) |
 | `npm run lint` | TypeScript type check |
 | `npm run gen:incidents` | Rebuilds `data/incidents-sample.json` (300 simulated incidents) |
+| `npm run screenshots` | With the app running on port 3000: retakes the presentation screenshots in `docs/screenshots/` (Playwright; first run `npx playwright install chromium`) |
+| `npm run deck` | Rebuilds `docs/IIT_Campus_Safety_Prototype.pptx` from those screenshots |
 
 **Two windows for the demo.** The session is kept per browser tab, so you can sign in as a
 student in one tab and as the officer in another. Put them side by side.
